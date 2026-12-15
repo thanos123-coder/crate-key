@@ -1,0 +1,55 @@
+{
+  "boxes": [
+    {
+      "box": "Red",
+      "here": true
+    },
+    {
+      "box": "Blue",
+      "here": true
+    },
+    {
+      "box": "Guest",
+      "here": false
+    }
+  ],
+  "contents": [
+    {
+      "box": "Red",
+      "item": "towel",
+      "count": 2
+    },
+    {
+      "box": "Blue",
+      "item": "towel",
+      "count": 1
+    },
+    {
+      "box": "Blue",
+      "item": "mug",
+      "count": 1
+    },
+    {
+      "box": "Guest",
+      "item": "towel",
+      "count": 2
+    },
+    {
+      "box": "Guest",
+      "item": "cup",
+      "count": 1
+    }
+  ],
+  "needs": [
+    {
+      "need": "Bedding",
+      "count": 2,
+      "accepts": "towel"
+    },
+    {
+      "need": "Breakfast",
+      "count": 1,
+      "accepts": "cup|mug"
+    }
+  ]
+}

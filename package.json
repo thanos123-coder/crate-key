@@ -1,0 +1,19 @@
+{
+  "name": "crate-key",
+  "version": "0.2.0",
+  "description": "Find the smallest group of moving boxes that supplies tonight’s essentials, including quantities and acceptable substitutes.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "crate-key": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

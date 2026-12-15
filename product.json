@@ -1,0 +1,34 @@
+{
+  "name": "CrateKey",
+  "slug": "crate-key",
+  "job": "Find the smallest group of moving boxes that supplies tonight’s essentials, including quantities and acceptable substitutes.",
+  "category": "Household logistics",
+  "color": "#116653",
+  "tint": "#e1f3eb",
+  "story": "Mira is unpacking after a move. Her labels say Red holds two towels and Blue holds one towel and a mug. Tonight she needs two towels and one cup, with a mug acceptable. She needs both boxes unless the guest box arrives with all three items.",
+  "tables": {
+    "boxes": "Give each box a unique box code and a boolean here indicating whether it has arrived.",
+    "contents": "Each row links box to item by exact code. count is the positive whole quantity packed. Repeated lines add together.",
+    "needs": "Give each requirement a unique need label, positive whole count and accepts, a pipe-separated list of item codes allowing substitutes."
+  },
+  "method": "Try subsets of up to 14 present boxes and 60 requested units. Match units to needs using augmenting paths, moving earlier assignments if a less flexible need requires them. Maximize total units supplied, then minimize boxes opened, then choose the alphabetically first box list. Report partial coverage when stock runs short.",
+  "handoff": "Use openBoxes for the unpacking list, allocations for which units to take, and gaps to check what needs borrowing. Verify labels before opening anything. Toggle here when another box arrives.",
+  "limits": "Units are interchangeable only within your explicit choices. All requested units carry equal weight. A tie can change which need goes short.",
+  "checks": "One mug accepted by two one-unit needs covers just one. A late all-in-one box changes a two-box plan to one only when marked present.",
+  "pilot": "Compare with choosing boxes from a label photo. Count boxes opened and units still missing after the first pass.",
+  "review": {
+    "change": "Every single-carton fallback now lists the quantities to take from each remaining box. The search skips substitutes that disappeared with the lost carton.",
+    "guide": "Filter fallbackAllocations by unavailable, then pick the listed count of each item for its named need.",
+    "test": "Removing Guest with 250 exclusive cup choices leaves Blue’s mug for breakfast and matches a fresh allocation without Guest.",
+    "limit": "A fully uncovered need has no allocation row. Read shortages in fallbacks before unpacking."
+  },
+  "upgrade": {
+    "table": "fallbacks",
+    "title": "Plan for a missing carton",
+    "guide": "Find the unavailable box, then open the list in openInstead. The newlyNeeded column identifies extra cartons and additionalMissing separates new losses from existing shortages.",
+    "example": "Without Red, Blue still supplies one towel and the mug. One bedding unit remains missing.",
+    "change": "A fallback sheet rematches all needs after removing each selected carton separately.",
+    "limit": "Each trial starts before unpacking and removes one carton. Equal coverage can leave different needs short."
+  },
+  "tip": "Give each item one code. Put cup|mug in accepts when either works. Each physical unit can fill only one request."
+}
